@@ -1,0 +1,562 @@
+import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { 
+  Mail, 
+  Linkedin, 
+  Github, 
+  Download, 
+  Code, 
+  Brain, 
+  Cpu, 
+  Eye,
+  ChevronDown,
+  ExternalLink,
+  GraduationCap,
+  Briefcase,
+  Award,
+  BookOpen,
+  Rocket
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+
+export default function Portfolio() {
+  const [activeSection, setActiveSection] = useState("about");
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = ["about", "education", "skills", "projects", "experience", "contact"];
+      const scrollPosition = window.scrollY + 100;
+
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const { offsetTop, offsetHeight } = element;
+          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const skills = {
+    technical: [
+      { name: "Python", level: 90, icon: Code },
+      { name: "MATLAB", level: 85, icon: Brain },
+      { name: "ROS", level: 80, icon: Cpu },
+      { name: "C++", level: 75, icon: Code },
+      { name: "Machine Learning", level: 85, icon: Brain },
+      { name: "Computer Vision", level: 80, icon: Eye },
+      { name: "Control Systems", level: 90, icon: Cpu },
+    ],
+    soft: [
+      "Problem-Solving",
+      "Team Collaboration",
+      "Project Management",
+      "Technical Writing",
+      "Public Speaking",
+      "Research & Analysis"
+    ]
+  };
+
+  const projects = [
+    {
+      title: "Autonomous Surveillance Robot",
+      description: "Developed an intelligent surveillance system with real-time object detection and path planning capabilities using ROS and OpenCV.",
+      tech: ["ROS", "Python", "Computer Vision", "Path Planning"],
+      image: "https://images.unsplash.com/photo-1563207153-f403bf289096?w=800&q=80",
+      github: "#",
+      demo: "#"
+    },
+    {
+      title: "Adaptive Control System",
+      description: "Implemented model reference adaptive control for robotic manipulators with disturbance rejection and real-time parameter tuning.",
+      tech: ["MATLAB", "Control Theory", "Simulink"],
+      image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80",
+      github: "#",
+      demo: "#"
+    },
+    {
+      title: "Human-Robot Interaction Interface",
+      description: "Created an intuitive gesture-based interface for robot control using deep learning and natural language processing.",
+      tech: ["Python", "TensorFlow", "NLP", "OpenCV"],
+      image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80",
+      github: "#",
+      demo: "#"
+    },
+    {
+      title: "Multi-Agent Coordination System",
+      description: "Designed a distributed control algorithm for coordinating multiple autonomous agents in dynamic environments.",
+      tech: ["C++", "ROS", "Graph Theory", "Optimization"],
+      image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80",
+      github: "#",
+      demo: "#"
+    }
+  ];
+
+  const experience = [
+    {
+      title: "Research Intern",
+      company: "Research Center for Scientific and Technical Development (CDTA)",
+      period: "2023 - 2024",
+      description: "Developed autonomous surveillance robot with advanced navigation and object detection capabilities. Implemented ROS-based control systems and integrated multiple sensors for real-time decision making.",
+      icon: Rocket
+    },
+    {
+      title: "Programming Tutor",
+      company: "Private Tutoring",
+      period: "2021 - Present",
+      description: "Teaching Python, MATLAB, and C++ programming to undergraduate students. Helping students understand fundamental concepts in robotics and control systems.",
+      icon: BookOpen
+    },
+    {
+      title: "Freelance Software Developer",
+      company: "CDTA Projects",
+      period: "2022 - 2023",
+      description: "Developed custom software solutions for research projects including data analysis tools and simulation environments for robotics applications.",
+      icon: Code
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#FFF8F0]">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md z-50 border-b border-orange-100">
+        <div className="max-w-6xl mx-auto px-6 py-4">
+          <div className="flex justify-between items-center">
+            <motion.div 
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="text-2xl font-bold text-[#2D2D2D]"
+            >
+              Portfolio
+            </motion.div>
+            <div className="hidden md:flex gap-8">
+              {["About", "Education", "Skills", "Projects", "Experience", "Contact"].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item.toLowerCase())}
+                  className={`text-sm font-medium transition-colors ${
+                    activeSection === item.toLowerCase()
+                      ? "text-[#FF6B35]"
+                      : "text-[#2D2D2D] hover:text-[#FF6B35]"
+                  }`}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="about" className="min-h-screen flex items-center justify-center pt-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              <div className="inline-block mb-6">
+                <Badge className="bg-[#FF6B35] text-white px-4 py-2 text-sm">
+                  Available for Internship 2025
+                </Badge>
+              </div>
+              <h1 className="text-5xl md:text-7xl font-bold text-[#2D2D2D] mb-6">
+                Hello!
+              </h1>
+              <h2 className="text-2xl md:text-3xl text-[#FF6B35] font-semibold mb-6">
+                I'm a Master's Student in Robotics & Control
+              </h2>
+              <p className="text-lg text-gray-700 leading-relaxed mb-8">
+                Passionate about Human-Centered Robotics and AI. Currently pursuing advanced studies in Electronics & Robotics at the University of Palermo and Lyon 1. I believe in creating intelligent systems that enhance human capabilities and solve real-world problems.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <Button 
+                  onClick={() => scrollToSection("contact")}
+                  className="bg-[#FF6B35] hover:bg-[#FF5722] text-white px-8 py-6 text-lg rounded-full"
+                >
+                  Get in Touch
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-2 border-[#FF6B35] text-[#FF6B35] hover:bg-[#FF6B35] hover:text-white px-8 py-6 text-lg rounded-full"
+                >
+                  <Download className="w-5 h-5 mr-2" />
+                  Download CV
+                </Button>
+              </div>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="relative"
+            >
+              <div className="relative w-full aspect-square rounded-3xl overflow-hidden border-4 border-white shadow-2xl">
+                <img 
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80"
+                  alt="Profile"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#FF6B35]/20 to-transparent" />
+              </div>
+              <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-[#FF6B35] rounded-full opacity-20 blur-3xl" />
+              <div className="absolute -top-6 -left-6 w-32 h-32 bg-blue-500 rounded-full opacity-20 blur-3xl" />
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1, duration: 1, repeat: Infinity, repeatType: "reverse" }}
+            className="absolute bottom-10 left-1/2 transform -translate-x-1/2"
+          >
+            <ChevronDown className="w-8 h-8 text-[#FF6B35] animate-bounce" />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Education Section */}
+      <section id="education" className="py-20 px-6 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <GraduationCap className="w-12 h-12 text-[#FF6B35] mx-auto mb-4" />
+            <h2 className="text-4xl md:text-5xl font-bold text-[#2D2D2D] mb-4">Education</h2>
+            <div className="w-20 h-1 bg-[#FF6B35] mx-auto rounded-full" />
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+            >
+              <Card className="border-2 border-[#FF6B35]/20 hover:border-[#FF6B35] transition-all duration-300 rounded-3xl overflow-hidden h-full">
+                <CardContent className="p-8">
+                  <div className="w-16 h-16 bg-[#FF6B35]/10 rounded-2xl flex items-center justify-center mb-6">
+                    <GraduationCap className="w-8 h-8 text-[#FF6B35]" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-[#2D2D2D] mb-2">Master's Degree</h3>
+                  <p className="text-[#FF6B35] font-semibold mb-4">Electronics & Robotics</p>
+                  <p className="text-gray-600 mb-6">University of Palermo & Lyon 1 | 2023 - 2025</p>
+                  <div className="space-y-2">
+                    <div className="flex items-start gap-2">
+                      <Award className="w-5 h-5 text-[#FF6B35] mt-1 flex-shrink-0" />
+                      <p className="text-gray-700">Specialized in Human-Centered Robotics and Advanced Control Systems</p>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <Award className="w-5 h-5 text-[#FF6B35] mt-1 flex-shrink-0" />
+                      <p className="text-gray-700">Excellence Scholarship Recipient</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+            >
+              <Card className="border-2 border-blue-200 hover:border-blue-500 transition-all duration-300 rounded-3xl overflow-hidden h-full">
+                <CardContent className="p-8">
+                  <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
+                    <GraduationCap className="w-8 h-8 text-blue-600" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-[#2D2D2D] mb-2">Bachelor's Degree</h3>
+                  <p className="text-blue-600 font-semibold mb-4">Electrical & Electronic Engineering</p>
+                  <p className="text-gray-600 mb-6">2019 - 2023</p>
+                  <div className="space-y-2">
+                    <div className="flex items-start gap-2">
+                      <Award className="w-5 h-5 text-blue-600 mt-1 flex-shrink-0" />
+                      <p className="text-gray-700">Graduated in Top 8% of Class</p>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <Award className="w-5 h-5 text-blue-600 mt-1 flex-shrink-0" />
+                      <p className="text-gray-700">Merit-based Scholarship for Academic Excellence</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Skills Section */}
+      <section id="skills" className="py-20 px-6 bg-[#FFF8F0]">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <Cpu className="w-12 h-12 text-[#FF6B35] mx-auto mb-4" />
+            <h2 className="text-4xl md:text-5xl font-bold text-[#2D2D2D] mb-4">Skills & Expertise</h2>
+            <div className="w-20 h-1 bg-[#FF6B35] mx-auto rounded-full" />
+          </motion.div>
+
+          <div className="mb-12">
+            <h3 className="text-2xl font-bold text-[#2D2D2D] mb-8 text-center">Technical Skills</h3>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {skills.technical.map((skill, index) => (
+                <motion.div
+                  key={skill.name}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                >
+                  <Card className="border-none shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl bg-white">
+                    <CardContent className="p-6">
+                      <div className="flex items-center gap-4 mb-4">
+                        <div className="w-12 h-12 bg-[#FF6B35]/10 rounded-xl flex items-center justify-center">
+                          <skill.icon className="w-6 h-6 text-[#FF6B35]" />
+                        </div>
+                        <div className="flex-1">
+                          <h4 className="font-semibold text-[#2D2D2D] mb-1">{skill.name}</h4>
+                          <div className="flex items-center gap-2">
+                            <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                              <motion.div
+                                initial={{ width: 0 }}
+                                whileInView={{ width: `${skill.level}%` }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 1, delay: index * 0.1 }}
+                                className="h-full bg-gradient-to-r from-[#FF6B35] to-[#FF8F64] rounded-full"
+                              />
+                            </div>
+                            <span className="text-sm font-medium text-gray-600">{skill.level}%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-2xl font-bold text-[#2D2D2D] mb-8 text-center">Soft Skills</h3>
+            <div className="flex flex-wrap justify-center gap-3">
+              {skills.soft.map((skill, index) => (
+                <motion.div
+                  key={skill}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.05 }}
+                >
+                  <Badge className="bg-white text-[#2D2D2D] border-2 border-[#FF6B35]/20 hover:border-[#FF6B35] px-6 py-3 text-base rounded-full transition-all duration-300">
+                    {skill}
+                  </Badge>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className="py-20 px-6 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <Rocket className="w-12 h-12 text-[#FF6B35] mx-auto mb-4" />
+            <h2 className="text-4xl md:text-5xl font-bold text-[#2D2D2D] mb-4">Featured Projects</h2>
+            <div className="w-20 h-1 bg-[#FF6B35] mx-auto rounded-full" />
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {projects.map((project, index) => (
+              <motion.div
+                key={project.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <Card className="border-none shadow-lg hover:shadow-2xl transition-all duration-300 rounded-3xl overflow-hidden group h-full">
+                  <div className="relative h-48 overflow-hidden">
+                    <img 
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#2D2D2D] to-transparent opacity-60" />
+                  </div>
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold text-[#2D2D2D] mb-3">{project.title}</h3>
+                    <p className="text-gray-600 mb-4 leading-relaxed">{project.description}</p>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {project.tech.map((tech) => (
+                        <Badge key={tech} className="bg-[#FF6B35]/10 text-[#FF6B35] border-none">
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
+                    <div className="flex gap-3">
+                      <Button variant="outline" size="sm" className="flex-1 rounded-full border-[#FF6B35] text-[#FF6B35] hover:bg-[#FF6B35] hover:text-white">
+                        <Github className="w-4 h-4 mr-2" />
+                        Code
+                      </Button>
+                      <Button size="sm" className="flex-1 rounded-full bg-[#FF6B35] hover:bg-[#FF5722]">
+                        <ExternalLink className="w-4 h-4 mr-2" />
+                        Demo
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Experience Section */}
+      <section id="experience" className="py-20 px-6 bg-[#FFF8F0]">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <Briefcase className="w-12 h-12 text-[#FF6B35] mx-auto mb-4" />
+            <h2 className="text-4xl md:text-5xl font-bold text-[#2D2D2D] mb-4">Experience</h2>
+            <div className="w-20 h-1 bg-[#FF6B35] mx-auto rounded-full" />
+          </motion.div>
+
+          <div className="space-y-8">
+            {experience.map((exp, index) => (
+              <motion.div
+                key={exp.title}
+                initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <Card className="border-2 border-[#FF6B35]/20 hover:border-[#FF6B35] transition-all duration-300 rounded-3xl overflow-hidden">
+                  <CardContent className="p-8">
+                    <div className="flex flex-col md:flex-row gap-6">
+                      <div className="w-16 h-16 bg-[#FF6B35]/10 rounded-2xl flex items-center justify-center flex-shrink-0">
+                        <exp.icon className="w-8 h-8 text-[#FF6B35]" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                          <h3 className="text-2xl font-bold text-[#2D2D2D]">{exp.title}</h3>
+                          <Badge className="bg-[#FF6B35] text-white w-fit mt-2 md:mt-0">
+                            {exp.period}
+                          </Badge>
+                        </div>
+                        <p className="text-[#FF6B35] font-semibold mb-4">{exp.company}</p>
+                        <p className="text-gray-700 leading-relaxed">{exp.description}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 px-6 bg-[#2D2D2D]">
+        <div className="max-w-4xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Let's Work Together</h2>
+            <p className="text-xl text-gray-300 mb-12">
+              I'm currently seeking internship opportunities in Robotics and AI. 
+              Let's connect and build something amazing!
+            </p>
+
+            <div className="flex flex-wrap justify-center gap-6 mb-12">
+              <motion.a
+                href="mailto:your.email@example.com"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="flex items-center gap-3 bg-[#FF6B35] hover:bg-[#FF5722] text-white px-8 py-4 rounded-full transition-all duration-300"
+              >
+                <Mail className="w-5 h-5" />
+                <span className="font-medium">your.email@example.com</span>
+              </motion.a>
+              <motion.a
+                href="https://linkedin.com/in/yourprofile"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="flex items-center gap-3 bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-full transition-all duration-300 border-2 border-white/20"
+              >
+                <Linkedin className="w-5 h-5" />
+                <span className="font-medium">LinkedIn</span>
+              </motion.a>
+              <motion.a
+                href="https://github.com/yourusername"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="flex items-center gap-3 bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-full transition-all duration-300 border-2 border-white/20"
+              >
+                <Github className="w-5 h-5" />
+                <span className="font-medium">GitHub</span>
+              </motion.a>
+            </div>
+
+            <Button className="bg-white text-[#2D2D2D] hover:bg-gray-100 px-8 py-6 text-lg rounded-full">
+              <Download className="w-5 h-5 mr-2" />
+              Download Full CV
+            </Button>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.5 }}
+            className="mt-16 pt-8 border-t border-white/10"
+          >
+            <p className="text-gray-400 text-sm">
+              © 2025 Portfolio. Built with passion for robotics and innovation.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+    </div>
+  );
+}
